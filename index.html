@@ -340,6 +340,9 @@ h1.hname{font-size:clamp(38px,4.6vw,56px)}
 h2.grp,.contact-s h2{font-family:'Barlow Condensed',Inter,system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.1;letter-spacing:.01em;text-transform:none;color:var(--fg)}
 h1.ph1{font-family:'Barlow Condensed',Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,4.2vw,50px);line-height:1.02;letter-spacing:.015em;text-wrap:balance}
 .rs h2.rt{font-family:'Barlow Condensed',Inter,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.1;letter-spacing:.02em;text-transform:none}
+
+/* Intentional gaze: JS sets --gx/--gy; CSS keyframe gaze is the fallback */
+.lookjs .gaze{animation:none!important;transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .55s cubic-bezier(.4,0,.2,1)}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Azadeh Khorramshahi, home"><svg class=" mark"viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="70" cy="60" r="45" stroke-width="7"/><circle cx="190" cy="60" r="45" stroke-width="7"/><path d="M115.5 57 Q130 46 144.5 57" stroke-width="7"/><path d="M25 53 L5 45 M235 53 L255 45" stroke-width="7"/></g><g class="pp"><clipPath id="hmL"><path d="M41.2 63 Q70 34.2 98.8 63 Q70 83.4 41.2 63 Z"/></clipPath><g clip-path="url(#hmL)"><circle cx="70" cy="63" r="12" fill="currentColor"/><circle cx="73.5" cy="59.5" r="3.4" fill="var(--bg)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M41.2 63 Q70 83.4 98.8 63" stroke-width="4.5"/><path d="M41.2 63 Q70 34.2 98.8 63" stroke-width="6"/><path d="M45.2 58 L36.2 52 M52.2 51 L46.2 43" stroke-width="4.5"/></g></g><g class="pp"><clipPath id="hmR"><path d="M161.2 63 Q190 34.2 218.8 63 Q190 83.4 161.2 63 Z"/></clipPath><g clip-path="url(#hmR)"><circle cx="190" cy="63" r="12" fill="currentColor"/><circle cx="193.5" cy="59.5" r="3.4" fill="var(--bg)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M161.2 63 Q190 83.4 218.8 63" stroke-width="4.5"/><path d="M161.2 63 Q190 34.2 218.8 63" stroke-width="6"/><path d="M214.8 58 L223.8 52 M207.8 51 L213.8 43" stroke-width="4.5"/></g></g></svg></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></header>
 
@@ -434,5 +437,37 @@ window.addEventListener('hashchange',route);route();
 
 
 <script>(function(){var t=document.querySelector('.top'),els=[].slice.call(document.querySelectorAll('.specs,.rmark'));if(!t||!els.length||!('IntersectionObserver' in window))return;var vis=new Map();var io=new IntersectionObserver(function(e){e.forEach(function(x){vis.set(x.target,x.isIntersecting)});var any=false;vis.forEach(function(v){if(v)any=true});t.classList.toggle('at-hero',any)},{rootMargin:'-56px 0px 0px 0px'});els.forEach(function(el){io.observe(el)})})();</script>
+<script>(function(){
+if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var MX=8,MY=5;
+function setup(svg,targets,cards){
+  if(!svg)return;svg.classList.add('lookjs');
+  var cur=null,hoverEl=null,timer=null,step=0,visible=true;
+  function look(el){
+    var g=svg.getBoundingClientRect();if(!g.width){return}
+    var dx=0,dy=0;
+    if(el){var r=el.getBoundingClientRect();var cx=g.left+g.width/2,cy=g.top+g.height/2;var tx=Math.min(Math.max(cx,r.left),r.right),ty=Math.min(Math.max(cy,r.top),r.bottom);
+      if(r.right<cx)tx=r.left+r.width*.7;if(r.bottom<cy)ty=r.top+r.height*.6;
+      dx=Math.tanh((tx-cx)/280);dy=Math.tanh((ty-cy)/140)}
+    svg.style.setProperty('--gx',(dx*MX).toFixed(2)+'px');svg.style.setProperty('--gy',(dy*MY).toFixed(2)+'px');
+  }
+  var seq=[[targets[0],2200],[targets[1],2400],[targets[2],2600],[null,3200]];
+  function next(){clearTimeout(timer);if(hoverEl||!visible)return;var s=seq[step%seq.length];step++;look(s[0]);timer=setTimeout(next,s[1])}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible){next()}else{clearTimeout(timer);look(null)}}).observe(svg)}else{next()}
+  (cards||[]).forEach(function(c){
+    c.addEventListener('mouseenter',function(){hoverEl=c;clearTimeout(timer);look(c)});
+    c.addEventListener('focus',function(){hoverEl=c;clearTimeout(timer);look(c)});
+    function leave(){if(hoverEl===c){hoverEl=null;timer=setTimeout(next,900)}}
+    c.addEventListener('mouseleave',leave);c.addEventListener('blur',leave);
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer)}else{next()}});
+}
+var hero=document.querySelector('.specs');
+var cards=[].slice.call(document.querySelectorAll('.intro ~ * a[href^="#"], .work a[href^="#"]')).filter(function(a){return a.querySelector('img')});
+if(!cards.length)cards=[].slice.call(document.querySelectorAll('a[href^="#"]')).filter(function(a){return a.querySelector('img')&&!a.closest('.view:not([data-view="home"])')});
+setup(hero,[document.querySelector('h1.hname'),document.querySelector('.intro .lede'),cards[2]||cards[0]||null],cards);
+var rs=document.querySelector('.rspecs');
+setup(rs,[document.querySelector('.rnm h1'),document.querySelector('.rstrip'),document.querySelector('.rs .job')],[]);
+})();</script>
 </body>
 </html>
