@@ -343,6 +343,11 @@ h1.ph1{font-family:'Barlow Condensed',Inter,system-ui,sans-serif;font-weight:800
 
 /* Intentional gaze: JS sets --gx/--gy; CSS keyframe gaze is the fallback */
 .lookjs .gaze{animation:none!important;transform:translate(var(--gx,0px),var(--gy,0px));transition:transform .55s cubic-bezier(.4,0,.2,1)}
+
+.specs,.rspecs{cursor:pointer}
+.wink .eye~.eye{animation:wink .4s ease!important}
+@keyframes wink{0%,100%{transform:scaleY(1)}35%,65%{transform:scaleY(.06)}}
+#pentrail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Azadeh Khorramshahi, home"><svg class=" mark"viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="70" cy="60" r="45" stroke-width="7"/><circle cx="190" cy="60" r="45" stroke-width="7"/><path d="M115.5 57 Q130 46 144.5 57" stroke-width="7"/><path d="M25 53 L5 45 M235 53 L255 45" stroke-width="7"/></g><g class="pp"><clipPath id="hmL"><path d="M41.2 63 Q70 34.2 98.8 63 Q70 83.4 41.2 63 Z"/></clipPath><g clip-path="url(#hmL)"><circle cx="70" cy="63" r="12" fill="currentColor"/><circle cx="73.5" cy="59.5" r="3.4" fill="var(--bg)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M41.2 63 Q70 83.4 98.8 63" stroke-width="4.5"/><path d="M41.2 63 Q70 34.2 98.8 63" stroke-width="6"/><path d="M45.2 58 L36.2 52 M52.2 51 L46.2 43" stroke-width="4.5"/></g></g><g class="pp"><clipPath id="hmR"><path d="M161.2 63 Q190 34.2 218.8 63 Q190 83.4 161.2 63 Z"/></clipPath><g clip-path="url(#hmR)"><circle cx="190" cy="63" r="12" fill="currentColor"/><circle cx="193.5" cy="59.5" r="3.4" fill="var(--bg)"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M161.2 63 Q190 83.4 218.8 63" stroke-width="4.5"/><path d="M161.2 63 Q190 34.2 218.8 63" stroke-width="6"/><path d="M214.8 58 L223.8 52 M207.8 51 L213.8 43" stroke-width="4.5"/></g></g></svg></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></header>
 
@@ -446,7 +451,8 @@ function setup(svg,targets,cards){
   function look(el){
     var g=svg.getBoundingClientRect();if(!g.width){return}
     var dx=0,dy=0;
-    if(el){var r=el.getBoundingClientRect();var cx=g.left+g.width/2,cy=g.top+g.height/2;var tx=Math.min(Math.max(cx,r.left),r.right),ty=Math.min(Math.max(cy,r.top),r.bottom);
+    if(el&&el.pt){var cx0=g.left+g.width/2,cy0=g.top+g.height/2;dx=Math.tanh((el.x-cx0)/220);dy=Math.tanh((el.y-cy0)/140)}
+    else if(el){var r=el.getBoundingClientRect();var cx=g.left+g.width/2,cy=g.top+g.height/2;var tx=Math.min(Math.max(cx,r.left),r.right),ty=Math.min(Math.max(cy,r.top),r.bottom);
       if(r.right<cx)tx=r.left+r.width*.7;if(r.bottom<cy)ty=r.top+r.height*.6;
       dx=Math.tanh((tx-cx)/280);dy=Math.tanh((ty-cy)/140)}
     svg.style.setProperty('--gx',(dx*MX).toFixed(2)+'px');svg.style.setProperty('--gy',(dy*MY).toFixed(2)+'px');
@@ -460,6 +466,11 @@ function setup(svg,targets,cards){
     function leave(){if(hoverEl===c){hoverEl=null;timer=setTimeout(next,900)}}
     c.addEventListener('mouseleave',leave);c.addEventListener('blur',leave);
   });
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){var idle=null,raf=0,mx=0,my=0;
+    window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(hoverEl||!visible)return;
+      if(!raf)raf=requestAnimationFrame(function(){raf=0;clearTimeout(timer);look({pt:1,x:mx,y:my})});
+      clearTimeout(idle);idle=setTimeout(function(){if(!hoverEl){step=0;next()}},2200)},{passive:true});}
+  svg.addEventListener('click',function(){svg.classList.remove('wink');void svg.getBBox();svg.classList.add('wink');setTimeout(function(){svg.classList.remove('wink')},420)});
   document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(timer)}else{next()}});
 }
 var hero=document.querySelector('.specs');
@@ -468,6 +479,32 @@ if(!cards.length)cards=[].slice.call(document.querySelectorAll('a[href^="#"]')).
 setup(hero,[document.querySelector('h1.hname'),document.querySelector('.intro .lede'),cards[2]||cards[0]||null],cards);
 var rs=document.querySelector('.rspecs');
 setup(rs,[document.querySelector('.rnm h1'),document.querySelector('.rstrip'),document.querySelector('.rs .job')],[]);
+})();</script>
+<canvas id="pentrail" aria-hidden="true"></canvas>
+<script>(function(){
+if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.getElementById('pentrail');if(!c)return;var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
+function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
+var pts=[],anchors=[],travel=0,last=null,LIFE=650,ALIFE=900,run=false;
+function col(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2846B8'}
+var C=col();
+addEventListener('mousemove',function(e){var t=performance.now(),p={x:e.clientX,y:e.clientY,t:t};
+  if(last){var d=Math.hypot(p.x-last.x,p.y-last.y);if(d<2)return;travel+=d;
+    if(travel>140){travel=0;anchors.push({x:p.x,y:p.y,a:Math.atan2(p.y-last.y,p.x-last.x),t:t})}}
+  pts.push(p);last=p;if(!run){run=true;requestAnimationFrame(draw)}},{passive:true});
+document.addEventListener('mouseleave',function(){last=null});
+function draw(){var now=performance.now();
+  while(pts.length&&now-pts[0].t>LIFE)pts.shift();while(anchors.length&&now-anchors[0].t>ALIFE)anchors.shift();
+  x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';x.strokeStyle=C;
+  for(var i=1;i<pts.length-1;i++){var a=pts[i-1],b=pts[i],n=pts[i+1];var k=1-(now-b.t)/LIFE;if(k<=0)continue;
+    x.globalAlpha=k*.85;x.lineWidth=1.6;x.beginPath();x.moveTo((a.x+b.x)/2,(a.y+b.y)/2);x.quadraticCurveTo(b.x,b.y,(b.x+n.x)/2,(b.y+n.y)/2);x.stroke()}
+  anchors.forEach(function(p){var k=1-(now-p.t)/ALIFE;if(k<=0)return;x.globalAlpha=k;var h=14,dx=Math.cos(p.a)*h,dy=Math.sin(p.a)*h;
+    x.lineWidth=1;x.beginPath();x.moveTo(p.x-dx,p.y-dy);x.lineTo(p.x+dx,p.y+dy);x.stroke();
+    x.fillStyle=getComputedStyle(document.body).backgroundColor;
+    [[-dx,-dy],[dx,dy]].forEach(function(o){x.beginPath();x.arc(p.x+o[0],p.y+o[1],2.4,0,7);x.fill();x.stroke()});
+    x.fillRect(p.x-3.5,p.y-3.5,7,7);x.strokeRect(p.x-3.5,p.y-3.5,7,7)});
+  x.globalAlpha=1;
+  if(pts.length||anchors.length){requestAnimationFrame(draw)}else{run=false;x.clearRect(0,0,W,H)}}
 })();</script>
 </body>
 </html>
