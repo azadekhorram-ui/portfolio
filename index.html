@@ -323,6 +323,14 @@ button.shot img,button.fbcard img{border-radius:0}
 .rspecs .eye{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
 .rspecs .gaze{animation:gaze 13s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.rspecs .eye,.rspecs .gaze{animation:none}}
+
+@media (max-width:640px){
+.intro{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.intro-t{display:contents}
+.intro .hname{grid-column:1;grid-row:1;margin-bottom:18px}
+.intro .specs{display:block;grid-column:2;grid-row:1;width:clamp(92px,27vw,124px);margin-bottom:18px}
+.intro .lede{grid-column:1/3;grid-row:2}
+}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Azadeh Khorramshahi, home"><svg class="mark" viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="70" cy="60" r="44" stroke-width="10"/><circle cx="190" cy="60" r="44" stroke-width="10"/><path d="M114 57 Q130 44 146 57" stroke-width="10"/><path d="M26 52 L6 44 M234 52 L254 44" stroke-width="10"/></g><g class="pp" fill="currentColor"><circle cx="70" cy="63" r="13"/><circle cx="190" cy="63" r="13"/></g></svg></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></header>
 
