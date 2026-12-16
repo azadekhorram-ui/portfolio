@@ -489,9 +489,11 @@ var pts=[],anchors=[],travel=0,last=null,LIFE=650,ALIFE=900,run=false;
 function col(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2846B8'}
 var C=col();
 var homeV=document.querySelector('[data-view="home"]');
-function allowed(e){if(!homeV||homeV.offsetParent===null&&getComputedStyle(homeV).position!=='fixed')return false;
+function allowed(e){
   if(document.querySelector('.lb.open,.lightbox.open,[role=dialog]:not([hidden])'))return false;
-  var t=e.target;return !(t&&t.closest&&t.closest('img,picture,video,canvas:not(#pentrail),a:has(img),figure'))}
+  var onHome=homeV&&!(homeV.offsetParent===null&&getComputedStyle(homeV).position!=='fixed');
+  if(onHome)return true;
+  var t=e.target;return !(t&&t.closest&&t.closest('img,picture,video,canvas:not(#pentrail),button:has(img),a:has(img),figure'))}
 addEventListener('mousemove',function(e){if(!allowed(e)){last=null;travel=0;return}var t=performance.now(),p={x:e.clientX,y:e.clientY,t:t};
   if(last){var d=Math.hypot(p.x-last.x,p.y-last.y);if(d<2)return;travel+=d;
     if(travel>140){travel=0;anchors.push({x:p.x,y:p.y,a:Math.atan2(p.y-last.y,p.x-last.x),t:t})}}
