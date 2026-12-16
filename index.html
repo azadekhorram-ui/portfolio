@@ -7,18 +7,28 @@
 <meta name="description" content="Portfolio of Azadeh Khorramshahi, a graphic and publication designer in Vancouver, BC: magazine covers, book interiors, booklets and print materials.">
 <meta property="og:title" content="Azadeh Khorramshahi | Graphic and Publication Designer">
 <meta property="og:description" content="Magazine covers, book interiors and print materials.">
-<meta property="og:image" content="https://azadehkhorram.ca/img/mag/hero.jpg">
+<meta property="og:image" content="https://azadehkhorram.ca/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://azadehkhorram.ca/">
 <link rel="canonical" href="https://azadehkhorram.ca/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fff' stroke='%2316181D' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='24' fill='%2316181D'%3EAK%3C/text%3E%3C/svg%3E">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%232846B8' stroke-width='4.5' stroke-linecap='round'%3E%3Ccircle cx='18' cy='33' r='12.5'/%3E%3Ccircle cx='46' cy='33' r='12.5'/%3E%3Cpath d='M30.5 32 Q32 29 33.5 32'/%3E%3Cpath d='M5.5 31 L2 29 M58.5 31 L62 29'/%3E%3C/g%3E%3Ccircle cx='18' cy='34' r='4' fill='%232846B8'/%3E%3Ccircle cx='46' cy='34' r='4' fill='%232846B8'/%3E%3C/svg%3E">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.brand .mark{width:52px;height:auto;display:block;color:var(--accent);transition:opacity .35s ease,transform .35s ease}
+.top.at-hero .brand .mark{opacity:0;transform:translateY(-4px) scale(.85);pointer-events:none}
+.fwrap{display:flex;align-items:center;gap:12px}
+.fmark{width:40px;height:auto;color:var(--accent);flex:none}
+.fmark .pp,.brand .mark .pp{transform-box:fill-box;transform-origin:center}
+footer:hover .fmark .pp,.brand:hover .mark .pp{animation:blinkonce .45s ease}
+@keyframes blinkonce{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.brand .mark{transition:none}footer:hover .fmark .pp,.brand:hover .mark .pp{animation:none}}
+</style>
 </head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
 <style>/* Layout: card home grouped by discipline, each card opens its own project view; the images carry the colour. */
-:root{--bg:#FBFBFA;--fg:#16181D;--muted:#5E636D;--line:#E4E5E8;--card:#FFFFFF;--accent:#2B4BEA;--ph:#F0F1F3;--ph-line:#C3C7CF;--shadow:0 1px 2px rgba(20,24,40,.06),0 12px 28px -12px rgba(20,24,40,.22);--display:"Bricolage Grotesque",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root{--bg:#FBFBFA;--fg:#16181D;--muted:#5E636D;--line:#E4E5E8;--card:#FFFFFF;--accent:#2846B8;--ph:#F0F1F3;--ph-line:#C3C7CF;--shadow:0 1px 2px rgba(20,24,40,.06),0 12px 28px -12px rgba(20,24,40,.22);--display:"Bricolage Grotesque",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101215;--fg:#ECEDEF;--muted:#9AA0AA;--line:#262A31;--card:#171A1F;--accent:#8EA2FF;--ph:#171A1F;--ph-line:#3A3F49;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -12px rgba(0,0,0,.7);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101215;--fg:#ECEDEF;--muted:#9AA0AA;--line:#262A31;--card:#171A1F;--accent:#8EA2FF;--ph:#171A1F;--ph-line:#3A3F49;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 30px -12px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box}
@@ -280,7 +290,7 @@ button.shot img,button.fbcard img{border-radius:0}
 .wall button.wb{all:unset;display:block;cursor:zoom-in;min-width:0;transition:transform .2s}.wall button.wb:hover{transform:translateY(-3px)}.wall button.wb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.wall button.wb img{display:block}@media (prefers-reduced-motion:reduce){.wall button.wb{transition:none}}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,5vw,72px)}
 .intro-t{min-width:0}
-.specs{width:clamp(170px,19vw,236px);height:auto;color:var(--fg);overflow:visible}
+.specs{width:clamp(170px,19vw,236px);height:auto;color:var(--accent);overflow:visible}
 .specs .eye{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
 .specs .gaze{animation:gaze 13s ease-in-out infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}93.5%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
@@ -289,11 +299,9 @@ button.shot img,button.fbcard img{border-radius:0}
 @media (prefers-reduced-motion:reduce){.specs .eye,.specs .gaze{animation:none}}
 .rg,.gd,.ct{display:none}
 .brand{display:inline-flex;align-items:center}
-.mono{display:inline-grid;place-items:center;width:34px;height:34px;border:1.25px solid currentColor;border-radius:50%;font:600 12.5px/1 var(--body);letter-spacing:.06em;padding-left:.06em;transition:background .2s,color .2s}
-.brand:hover .mono,.brand:focus-visible .mono{background:var(--fg);color:var(--bg)}
-footer{border-top:1px solid var(--line)}
+.brand:hover .mono,.brand:focus-visible footer{border-top:1px solid var(--line)}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Azadeh Khorramshahi, home"><span class="mono" aria-hidden="true">AK</span></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#" aria-label="Azadeh Khorramshahi, home"><svg class="mark" viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="70" cy="60" r="44" stroke-width="10"/><circle cx="190" cy="60" r="44" stroke-width="10"/><path d="M114 57 Q130 44 146 57" stroke-width="10"/><path d="M26 52 L6 44 M234 52 L254 44" stroke-width="10"/></g><g class="pp" fill="currentColor"><circle cx="70" cy="63" r="13"/><circle cx="190" cy="63" r="13"/></g></svg></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav></div></header>
 
 <main><section class="view" data-view="home"><div class="wrap">
 <div class="intro"><div class="intro-t"><h1 class="hname">Azadeh Khorramshahi</h1><p class="lede">Graphic and publication designer in Vancouver, BC. For more than a decade I have designed magazine covers, book interiors and print materials, from typographic system to print-ready file.</p></div><svg class="specs" viewBox="0 0 260 120" role="img" aria-label="Line drawing of round glasses with blinking eyes"><defs><clipPath id="eyeL"><path d="M41.2 63 Q70 34.2 98.8 63 Q70 83.4 41.2 63 Z"/></clipPath><clipPath id="eyeR"><path d="M161.2 63 Q190 34.2 218.8 63 Q190 83.4 161.2 63 Z"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="60" r="45" stroke-width="3.6"/><circle cx="190" cy="60" r="45" stroke-width="3.6"/><path d="M115.5 57 Q130 46 144.5 57" stroke-width="3.6"/><path d="M25.5 53 L5 45" stroke-width="3.6"/><path d="M234.5 53 L255 45" stroke-width="3.6"/><path d="M38 36 A40 40 0 0 1 52 24" stroke-width="2" opacity=".35"/><path d="M158 36 A40 40 0 0 1 172 24" stroke-width="2" opacity=".35"/></g><g class="eye"><g clip-path="url(#eyeL)"><g class="gaze"><circle cx="70" cy="63" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="63" r="6.5" fill="currentColor"/><circle cx="73" cy="60" r="1.9" fill="var(--bg)"/></g></g><path d="M41.2 63 Q70 83.4 98.8 63" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M41.2 63 Q70 34.2 98.8 63" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M45.2 58 L36.2 52 M52.2 51 L46.2 43" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g><g class="eye"><g clip-path="url(#eyeR)"><g class="gaze"><circle cx="190" cy="63" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="190" cy="63" r="6.5" fill="currentColor"/><circle cx="193" cy="60" r="1.9" fill="var(--bg)"/></g></g><path d="M161.2 63 Q190 83.4 218.8 63" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M161.2 63 Q190 34.2 218.8 63" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M214.8 58 L223.8 52 M207.8 51 L213.8 43" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg></div>
@@ -330,7 +338,7 @@ footer{border-top:1px solid var(--line)}
 <h2 class="rt">Recognition</h2>
 <p class="rc">University Canada West recognition for creative contributions to the Professional Certificate of Teaching Excellence (2025), and HR recognition for timely delivery, quality work and innovation (2024 and 2025).</p>
 </aside></div></div></div></section></main>
-<footer><div class="wrap">© 2026 Azadeh Khorramshahi</div></footer>
+<footer><div class="wrap fwrap"><svg class="fmark" viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="70" cy="60" r="44" stroke-width="10"/><circle cx="190" cy="60" r="44" stroke-width="10"/><path d="M114 57 Q130 44 146 57" stroke-width="10"/><path d="M26 52 L6 44 M234 52 L254 44" stroke-width="10"/></g><g class="pp" fill="currentColor"><circle cx="70" cy="63" r="13"/><circle cx="190" cy="63" r="13"/></g></svg><span>© 2026 Azadeh Khorramshahi</span></div></footer>
 <dialog id="lb" aria-label="Image viewer"><div class="lb"><img id="lbi" alt=""><div class="cap" id="lbc"></div><div class="ctl"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></div></div></dialog>
 <script>(function(){
 var views=[].slice.call(document.querySelectorAll('.view'));
@@ -385,5 +393,6 @@ window.addEventListener('hashchange',route);route();
 </script>
 
 
+<script>(function(){var t=document.querySelector('.top'),sp=document.querySelector('.specs');if(!t||!sp||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(e){t.classList.toggle('at-hero',e[0].isIntersecting)},{rootMargin:'-56px 0px 0px 0px'});io.observe(sp)})();</script>
 </body>
 </html>
