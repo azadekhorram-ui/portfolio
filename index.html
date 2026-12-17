@@ -601,5 +601,7 @@ if(matchMedia('(hover: hover)').matches){c.addEventListener('mouseenter',functio
 else if('IntersectionObserver' in window){var seen=false;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;io.disconnect();play(stop);}})},{threshold:.7});io.observe(c);}
 });
 })();</script>
+<script>window.goatcounter={no_onload:true};function gcCount(){var g=window.goatcounter;if(!g||!g.count)return;var h=location.hash.slice(1);if(h==='toggle-goatcounter')return;g.count({path:'/'+h,title:h||'home'});}window.addEventListener('hashchange',gcCount);</script>
+<script data-goatcounter="https://azadehkhorram.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcCount()"></script>
 </body>
 </html>
