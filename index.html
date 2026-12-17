@@ -145,7 +145,7 @@ button.cover img{display:block;width:100%;height:auto}
 .mf.ltr .mf-b::after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0) 60%)}
 /* booklet wall: pages lift on hover; copy deterrence */
 @media (hover:hover){.wall.pop button.wb{position:relative;transition:transform .22s cubic-bezier(.3,.1,.2,1)}
-.wall.pop button.wb:hover{transform:scale(1.6);z-index:5}
+.wall.pop button.wb:hover{transform:scale(1.2);z-index:5;transition-delay:.1s}
 .wall.pop button.wb img{transition:box-shadow .22s}
 .wall.pop button.wb:hover img{box-shadow:0 18px 40px -10px rgba(20,24,40,.45)}}
 @media (hover:hover) and (min-width:900px){.wall.pop button.wb:nth-child(8n+1){transform-origin:left center}.wall.pop button.wb:nth-child(8n){transform-origin:right center}}
